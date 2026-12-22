@@ -1,0 +1,192 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{24, 78, 119}
+\definecolor{muted}{RGB}{90, 100, 112}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{\color{accent} CAD \& Mechanical Design Workshop}}\\[4pt]
+    {\large 3-Day Curriculum, Complete Itinerary \& Instructor Planning Guide}\\[6pt]
+    {\small \color{muted} Total Duration: 9 Hours (3 Hours / Day) \enspace|\enspace Software: SolidCraft (Free \& Open Source) \enspace|\enspace Windows, macOS \& Linux}
+\end{center}
+\vspace{4pt}
+{\color{accent}\noindent\rule{\textwidth}{1pt}}
+\vspace{8pt}
+
+\noindent \textbf{Workshop Overview:} This hands-on 9-hour workshop develops real mechanical engineering habits alongside modern CAD fluency in SolidCraft. Every day opens with a short \textit{Pen \& Paper First} concept-sketching block before moving into COTS-first modeling, generator plugins, tolerance awareness, assembly auditing, and 2D engineering documentation. Process-specific Design for Manufacturing (DFM) rules are intentionally kept brief here, bridging cleanly into dedicated follow-up workshops on \textit{CAD for 3D Printing} and \textit{CAD for Sheet Metal}.
+
+\section{Complete 3-Day Workshop Itinerary (9 Hours Total)}
+
+\subsection*{Day 1: Concept Sketching, COTS-First Design \& Snap-Fit Enclosures (3 Hours)}
+\textbf{Project:} 3-Part Industrial Handheld / Field Sensor Enclosure (Lower Chassis + Snap-Locking Upper Shell + Recessed Service Bezel, built around imported internals)
+
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Time} & \textbf{Module} & \textbf{Core Focus} \\
+\midrule
+0:00 -- 0:20 & Pen \& Paper First: Concept Sketching & \textit{Laptops closed.} Rough orthographic and cross-section sketches mapping part splits, touchpoints, internal electronics placement, and latch locations while changes are still free. Why jumping straight into CAD locks dimensions too early. \\
+0:20 -- 0:50 & COTS-First Setup, Parameters \& Tolerances & Importing real STEP hardware (PCB/battery envelopes, switches, USB-C port, M3 screws, brass inserts) from McMaster-Carr/TraceParts/GrabCAD. Setting global parameters (\texttt{wall}, \texttt{clearance}, \texttt{reveal}). Brief overview of how achievable tolerances vary by process (CNC/lathe vs.\ 3D printing vs.\ sheet metal). \\
+0:50 -- 1:35 & Exact Constraint \& Fit/Finish & Modeling the Lower Chassis around imported internals. Stepped lip-and-groove flange, hole-and-slot alignment (preventing over-constrained pins), and shadow-line parting chamfers (0.5 mm at 45$^\circ$). \\
+1:35 -- 1:50 & \textit{Break} & Reviewing parameter tables and imported component placement. \\
+1:50 -- 2:35 & Calculator-Driven Snap-Fits \& Inserts & Sizing a tapered cantilever snap latch using a snap-fit calculator (strain, beam length, entry/return angles, root stress relief). Placing threaded metal insert bosses from manufacturer spec tables. \\
+2:35 -- 3:00 & Automated Assembly Audit & Assembling the 3-part housing over the internals. Using Section Analysis and Interference Detection to catch collisions, then comparing the cross-section against the opening paper sketch. \\
+\bottomrule
+\end{tabularx}
+
+\vspace{12pt}
+\subsection*{Day 2: Power Transmission, Plugins \& Structural Frames (3 Hours)}
+\textbf{Project:} Frame-Mounted Geared Drive / Actuator Module (Split Gearbox Housing + Bearing-Mounted Output Hub + Spur Gear Stage + Extrusion Support Frame)
+
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Time} & \textbf{Module} & \textbf{Core Focus} \\
+\midrule
+0:00 -- 0:15 & Pen \& Paper First: Drive Layout \& Load Paths & \textit{Laptops closed.} Simple block diagram mapping the motor, gear reduction, bearing supports, and support frame. Sketching shaft centerlines and rough force arrows before opening CAD. \\
+0:15 -- 0:50 & Generators \& Plugins (Gears + Hardware) & Using a Spur Gear Generator plugin (module, tooth count, backlash) instead of drawing involute teeth manually, paired with fastener/thread generators and imported STEP ball bearings and retaining rings. \\
+0:50 -- 1:25 & Bearing Interfaces \& ISO Tolerance Tables & Enforcing bearing race isolation (stepped outer-race shoulders, inner-race spacers). Using an ISO Fit / Tolerance Calculator (clearance, transition, press fits) to reinforce why fit selection tracks the manufacturing method. \\
+1:25 -- 1:40 & \textit{Break} & Reviewing frame cut lists, gear center distances, and bearing stack-ups. \\
+1:40 -- 2:20 & Structural Frames (T-Slot \& Steel Extrusions) & Driving frame-generator plugins from a wireframe skeleton to build support frames using 2020/4040 T-slot aluminum extrusions and steel profiles (I-beams, C-channels, square tube). Corner trims/miters, gussets, T-nuts, and automated cut lists. \\
+2:20 -- 2:45 & Load Paths, Inserts \& Clamping Hubs & Mounting the split housing top-down onto the frame. Backside metal insert loading (compression vs.\ pull-out), shear-locating shoulders, and a split-collar clamping hub. \\
+2:45 -- 3:00 & Sub-Assemblies, Motion \& Tool Access & Packaging gears, bearings, and frame hardware into reusable sub-assemblies, adding Revolute joints, and checking hex-key/wrench clearance and realistic assembly order. \\
+\bottomrule
+\end{tabularx}
+
+\vspace{12pt}
+\subsection*{Day 3: Kinematics, Systems \& 2D Engineering Drawings (3 Hours)}
+\textbf{Project:} Articulated Parallelogram Robotic Arm \& Geared Parallel-Jaw Gripper (Base Turret + Parallelogram Arm + Synchronized Gripper)
+
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Time} & \textbf{Module} & \textbf{Core Focus} \\
+\midrule
+0:00 -- 0:15 & Pen \& Paper First: Kinematic Stick-Figure & \textit{Laptops closed.} Sketching the arm and gripper strictly as stick lines, pivot circles, and dashed sweep arcs to map reach, jaw travel, and rough link proportions before typing a single dimension. \\
+0:15 -- 0:45 & Master-Model Skeleton \& Kinematic Check & Converting the paper stick figure into a parametric 2D Master Layout Sketch (optionally sanity-checked in a browser linkage simulator). Verifying jaw parallelism and transmission angles (40$^\circ$--140$^\circ$). \\
+0:45 -- 1:25 & Top-Down Automation \& Lightweighting & Deriving arm links and jaws top-down from the master sketch so editing reach updates connected parts together. Using patterns, mirrors, rib/web tools, and shouldered zero-play pivots. \\
+1:25 -- 1:40 & \textit{Break} & Verifying parametric rebuild stability across linked components. \\
+1:40 -- 2:10 & Chained Joints, Motion \& Mass Checks & Adding chained Revolute joints, motion limits, and synchronized gear/linkage motion. Using Physical Properties / Center of Mass tools to inspect moment arms and base-mounted torque savings. \\
+2:10 -- 2:45 & 2D Engineering Drawings \& Technical Docs & Orthographic projection views (third-angle vs.\ first-angle), datum-based dimensioning, critical fit/tolerance callouts tied to fabrication method, exploded assembly view with numbered balloons, and a complete title block. \\
+2:45 -- 3:00 & Release Package \& Follow-Up Bridge & Generating an automated BOM (custom parts vs.\ COTS hardware/extrusions), exporting a clean STEP + PDF drawing release folder, and bridging into upcoming CAD for 3D Printing and CAD for Sheet Metal workshops. \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+% ============================================================================
+\section{Detailed Session Outlook \& Project Specifications}
+% ============================================================================
+
+\subsection{Day 1: Concept Sketching, COTS-First Design \& Snap-Fit Enclosures}
+
+\textbf{What We Will Be Making:} A realistic \textbf{3-Part Industrial Handheld / Field Sensor Enclosure} (\textit{Lower Chassis}, \textit{Snap-Locking Upper Shell}, and \textit{Recessed Service Bezel}) designed directly around imported internal electronics and standard hardware.
+
+\textbf{Session Flow \& Teaching Goals:}
+\begin{itemize}
+    \item \textbf{Pen \& Paper First: Concept Sketching (0:00--0:20):} \textit{Laptops closed.} Students draw rough orthographic and cross-section sketches mapping part splits, touchpoints, internal electronics placement, and latch locations while changes are still free. Emphasize why jumping straight into CAD forces premature commitment to dimensions.
+    \item \textbf{COTS-First Setup, Parameters \& Tolerances (0:20--0:50):} Break the habit of modeling in a vacuum. Students import real STEP models (a PCB/battery block, USB-C port, tactile switch, M3 bolts, and brass threaded inserts) as spatial constraints and set up a global parameter table (\texttt{wall}, \texttt{clearance}, \texttt{reveal}). Briefly contrast how achievable tolerances vary across fabrication methods (CNC/lathe vs.\ 3D printing vs.\ sheet metal) without diving into full process-specific DFM yet.
+    \item \textbf{Exact Constraint \& Fit/Finish (0:50--1:35):} Wrap the Lower Chassis around the imported internals. Teach \textbf{hole-and-slot alignment} (one round pin constrains X/Y; one elongated slot constrains rotation while absorbing center-distance error) so housings never bind. Add a stepped lip-and-groove perimeter rim and a 0.5--1.0 mm 45$^\circ$ \textbf{shadow-line parting chamfer} so real-world seam mismatch looks intentional and refined.
+    \item \textbf{Calculator-Driven Snap-Fits \& Metal Inserts (1:50--2:35):} Instead of guessing cantilever dimensions, students use a browser-based \textbf{cantilever snap-fit calculator} to size a tapered constant-stress latch (thick at root, tapered to $\sim$50\% at tip), with proper lead-in/return angles and root stress-relief cutouts. Place threaded metal insert bosses using manufacturer spec sheets (1.8--2$\times$ OD wall ratio, lead-in chamfer, and extra blind-hole depth).
+    \item \textbf{Automated Assembly Audit (2:35--3:00):} Assemble the 3-part housing over the internals, run \textbf{Section Analysis} and \textbf{Interference Detection} to verify port cutouts, snap engagement, and internal clearances, and compare the finished cross-section against the opening paper sketch.
+\end{itemize}
+
+\subsection{Day 2: Power Transmission, Plugins \& Structural Frames}
+
+\textbf{What We Will Be Making:} A \textbf{Frame-Mounted Geared Drive / Actuator Module} (\textit{Split Gearbox Housing}, \textit{Bearing-Mounted Output Hub}, \textit{Spur Gear Stage}, and \textit{Extrusion Support Frame}) built around an imported DC/stepper motor STEP model.
+
+\textbf{Session Flow \& Teaching Goals:}
+\begin{itemize}
+    \item \textbf{Pen \& Paper First: Drive Layout \& Load Paths (0:00--0:15):} \textit{Laptops closed.} Students sketch a simple block diagram mapping the motor, gear reduction, bearing supports, and support frame, adding shaft centerlines and rough force arrows before opening CAD.
+    \item \textbf{Generators \& Plugins (0:15--0:50):} Show how a \textbf{Spur Gear Generator} (module, tooth count, and radial backlash) creates exact meshing involute geometry in seconds alongside fastener/thread generators and imported STEP ball bearings (608 or 625 series) and retaining rings.
+    \item \textbf{Bearing Interfaces \& ISO Tolerance Tables (0:50--1:25):} Teach \textbf{bearing race isolation} (stepped housing shoulders touch only the outer race; shaft spacers touch only the inner race) and use an \textbf{ISO Fit / Tolerance Calculator} to choose clearance, transition, and press fits tied to the manufacturing method.
+    \item \textbf{Structural Frames via Plugins (1:40--2:20):} Teach students why engineers never manually extrude beams one by one. Start from a 3D wireframe skeleton sketch and use \textbf{Frame Generator / Structural Profile plugins} to place modular \textbf{2020/4040 aluminum T-slot extrusions} and structural \textbf{steel profiles (I-beams, C-channels, and square tubing)}. Apply automated corner trims/miters, drop in gussets and T-nuts, and review the automated \textbf{cut list}.
+    \item \textbf{Load Paths, Backside Inserts \& Clamping Hubs (2:20--2:45):} Mount the split gearbox top-down onto the structural frame locked to one master reference. Teach \textbf{backside heat-set insert loading} (compression vs.\ pull-out), locating shoulders for shear loads so bolts only clamp, and replacing shaft-damaging set-screws with a \textbf{split-collar clamping hub}.
+    \item \textbf{Sub-Assemblies, Motion \& Tool Access (2:45--3:00):} Package gears, bearings, and frame hardware into reusable \textbf{sub-assemblies}, apply Revolute joints, and run an assembly sequence check confirming hex-key/wrench clearance to every fastener.
+\end{itemize}
+
+\subsection{Day 3: Kinematics, Systems \& 2D Engineering Drawings}
+
+\textbf{What We Will Be Making:} An \textbf{Articulated Parallelogram Robotic Arm \& Geared Parallel-Jaw Gripper} (\textit{Base Turret}, \textit{Parallelogram Arm}, and \textit{Synchronized Gripper}) that integrates Day 2's actuator and gear principles into a moving system.
+
+\textbf{Session Flow \& Teaching Goals:}
+\begin{itemize}
+    \item \textbf{Pen \& Paper First: Kinematic Stick-Figure (0:00--0:15):} \textit{Laptops closed.} Students sketch the arm and gripper strictly as stick lines, pivot circles, and dashed sweep arcs to map reach, jaw travel, and rough link proportions before typing a single dimension.
+    \item \textbf{Master-Model Skeleton \& Kinematic Check (0:15--0:45):} Convert the paper stick figure into a single 2D \textbf{Master Layout Sketch} (optionally sanity-checked in a browser linkage simulator) to validate reach, jaw parallelism, and \textbf{transmission angles} (40$^\circ$--140$^\circ$ to avoid dead-point lockups) before extruding solids.
+    \item \textbf{Top-Down Automation \& Lightweighting (0:45--1:25):} Derive every moving link top-down from the master sketch so changing arm length updates connected parts automatically. Use patterns, mirrors, and rib/web features to cut excess mass while keeping stiffness along primary bending loads, and add shouldered zero-play pivots that stay free-moving when bolted tight.
+    \item \textbf{Chained Joints, Motion \& Mass Checks (1:40--2:10):} Set up chained Revolute joints, angular limits, and synchronized gear/jaw rotation. Drag the mechanism through its workspace to catch dynamic collisions, and use \textbf{Physical Properties / Center of Mass} tools to show visually why base-mounted actuators reduce shoulder torque.
+    \item \textbf{2D Engineering Drawings \& Technical Docs (2:10--2:45):} Translate the 3D assembly into readable drawings covering orthographic projection views (third-angle vs.\ first-angle), datum-based dimensioning, critical fit/tolerance callouts tied to fabrication method, an exploded assembly view with numbered balloons, and a complete title block (detailed in the next subsection).
+    \item \textbf{Release Package \& Follow-Up Bridge (2:45--3:00):} Generate an automated \textbf{Bill of Materials (BOM)} separating custom parts from COTS hardware/extrusions, export a clean \textbf{STEP + PDF drawing} release folder, and preview how the upcoming \textit{CAD for 3D Printing} and \textit{CAD for Sheet Metal} workshops build directly on these foundations.
+\end{itemize}
+
+\subsection{Dedicated Module: 2D Engineering Drawings \& Technical Documentation}
+
+Even when working digitally without immediate manufacturing, reading and producing clear 2D engineering drawings is a core mechanical engineering skill. Weave these fundamentals into Day 3's final block (or expand it into a 30-minute standalone wrap-up):
+
+\begin{itemize}
+    \item \textbf{Views \& Projection Standards:} Explain Third-Angle vs.\ First-Angle projection, choosing the minimum necessary orthographic views (Front, Top, Right) plus one Isometric reference view, and using \textbf{Section Views} and \textbf{Detail Views} to expose internal features like bearing shoulders and heat-set insert bosses.
+    \item \textbf{Dimensioning by Design Intent:} Teach students \textit{not} to dump every sketch dimension onto the sheet. Dimension from functional datums to avoid chain-dimensioning tolerance stack-up, never duplicate dimensions across views (over-dimensioning), and use standard hole/thread callouts (e.g., $\varnothing$3.4 THRU, C'BORE $\varnothing$6.0 $\times$ 3.2 DEEP).
+    \item \textbf{Critical Tolerances \& Fits:} Show how to apply general tolerances in the title block (e.g., $\pm$0.2 mm) while calling out tight tolerances only where mating function demands it (such as bearing bores, locating pins, and gear center distances).
+    \item \textbf{Assembly Drawings, Balloons \& Title Blocks:} Generate an exploded assembly sheet with numbered \textbf{item balloons} linked to an automated \textbf{BOM table}. Cover essential title block fields: part name, material, units, scale, projection symbol, author, and revision number.
+\end{itemize}
+
+% ============================================================================
+\section{Teacher Planning \& Preparation Resources}
+% ============================================================================
+
+\subsection{The ``Work Smarter'' CAD Toolkit (Curated Free Resources)}
+Introduce these tools explicitly across the three days so students leave knowing how to accelerate real engineering work:
+
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Category} & \textbf{Recommended Tools / Sources} & \textbf{How to Use in Class} \\
+\midrule
+COTS STEP Libraries & McMaster-Carr, TraceParts, GrabCAD & Instant STEP models for M3 bolts, brass inserts, 608/625 bearings, gussets, T-nuts, motors, switches, and USB-C ports. \\
+Frame \& Profile Plugins & Structural Frame Generators (T-Slot, I-Beam, C-Channel) & Convert 3D skeleton sketches into mitered/trimmed aluminum extrusion or steel structural frames with automatic cut lists. \\
+Geometry Generators & Spur Gear Generators, Fastener/Thread Plugins & Generate exact involute gears and standard threads in seconds instead of manual sketching. \\
+Engineering Calculators & Snap-Fit Deflection, ISO Fit/Tolerance, Gear Ratio & Plug in material/load specs to get real engineering dimensions rather than guessing. \\
+Kinematic Simulators & 2D Online 4-Bar Linkage Simulators & Quickly visualize coupler curves, stroke, and dead points before building 3D links. \\
+Built-In CAD Audits & Section View, Interference, Center of Mass, BOM & Validate clearances, torque/mass distribution, and assembly order without physical prototypes. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Pre-Workshop Digital Starter Pack (Single Shared ZIP)}
+To avoid classroom download delays, pre-package one shared folder for students before Day 1:
+\begin{itemize}
+    \item \textbf{Paper \& Sketching Supplies (Physical):} Place blank grid/dot paper (or A4 sheets) and pens/pencils on every desk before students open their laptops so no one skips the opening concept-sketching blocks.
+    \item \textbf{SolidCraft Environment Check:} Confirm all machines run the same SolidCraft build, defaulted to \textbf{millimeters (mm)}, with frame-generator profile libraries (2020/4040 T-slot, I-beam, C-channel) and a 3-button mouse at every seat (trackpads significantly slow down 3D assembly navigation).
+    \item \textbf{Day 1 COTS Pack:} \texttt{PCB\_50x30mm.step}, \texttt{USB\_C\_Port.step}, \texttt{Tactile\_Switch.step}, \texttt{M3x10\_SHCS.step}, and \texttt{M3\_Brass\_Insert.step}.
+    \item \textbf{Day 2 COTS Pack:} \texttt{Motor\_NEMA17\_or\_DC.step}, \texttt{Bearing\_608ZZ.step}, \texttt{Retaining\_Ring.step}, \texttt{M3\_HexNut.step}, \texttt{T\_Slot\_2020\_Gusset.step}, and \texttt{M5\_T\_Nut.step}.
+    \item \textbf{Drawing Template:} A clean pre-formatted A4/A3 title-block template (with units, scale, projection symbol, and general tolerance block pre-filled) so students can generate professional 2D sheets on Day 3 without wasting time drawing borders.
+    \item \textbf{Checkpoint Rescue Files:} Keep completed save files for the end of each major module (e.g., \texttt{Day1\_Chassis\_Done}, \texttt{Day2\_Gearbox\_Done}, \texttt{Day3\_MasterSketch\_Done}) so any participant who falls behind can jump straight into the assembly and analysis phase after a break.
+\end{itemize}
+
+\subsection{Quick-Reference Engineering Rules (For Slide or Handout)}
+Keep these five core principles visible throughout the workshop:
+\begin{itemize}
+    \item \textbf{Never Model COTS Hardware:} If you can buy it in a catalog, import its STEP file and design your custom parts around it.
+    \item \textbf{Exact Constraint:} Use one round locating pin + one elongated slot to align mating parts without over-constraining or binding.
+    \item \textbf{Screws Clamp; Geometry Locates:} Use stepped shoulders, lips, or bosses to absorb shear loads so fasteners only provide clamping force.
+    \item \textbf{Isolate Bearing Races:} Housing shoulders touch only the outer race; shaft spacers touch only the inner race.
+    \item \textbf{Load Inserts in Compression:} Whenever possible, install threaded metal inserts from the backside so bolt tension pulls the insert \textit{into} the boss rather than ripping it out.
+\end{itemize}
+
+\subsection{Facilitation Tips \& Pacing}
+\begin{itemize}
+    \item \textbf{Teach the ``Why'' Before the Plugin:} Spend 3 minutes explaining what gear module and center distance mean ($C = m(z_1 + z_2)/2$) \textit{before} running the gear generator, so students understand the parameters they are typing in.
+    \item \textbf{Make Validation Routine:} Run Section Analysis and Interference Detection after every major mating feature, not just in the last 10 minutes of class.
+    \item \textbf{Protect the Final 30 Minutes:} Each day's final block is dedicated to assembly, motion debugging, and deliverables (Exploded Views, BOMs, Center of Mass). If a modeling step runs long, trim optional exterior chamfers rather than cutting the engineering audit.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,10 @@
+﻿Item,Component,Type,Qty,Est_Mass_g,Material,Notes
+1,Base_Plate,Custom,1,151.5,Al 6061 / ABS,Grounded circular base Ø110x20 mm with 4x M5 mounting holes
+2,Base_Turret,Custom,1,185.3,Al 6061 / ABS,Yaw turret (±150 deg) with rear servo counterweight housing
+3,Primary_Arm_Link,Custom,1,30.6,Al 6061 / PETG,L=160 mm truss-pocketed lower parallelogram link (Y=-12..-4)
+4,Parallel_Arm_Link,Custom,1,25.0,Al 6061 / PETG,L=160 mm truss-pocketed upper stabilizer link (Y=+4..+12)
+5,Wrist_Gripper_Palm,Custom,1,76.9,Al 6061 / ABS,Self-leveling wrist clevis + twin Ø5x15 mm gripper pivot pins
+6,Grip_Gear_L,Generated,1,4.2,Steel / PETG,m=1.5 z=16 alpha=20 deg b=8 mm involute spur gear (Left)
+7,Grip_Gear_R,Generated,1,4.2,Steel / PETG,m=1.5 z=16 alpha=20 deg b=8 mm involute spur gear (+11.25 deg phased)
+8,Grip_Jaw_L,Custom,1,5.0,Safety Orange PETG,Left gripper finger with ECO-301 Ø13 mm 360-deg pivot boss
+9,Grip_Jaw_R,Custom,1,5.0,Safety Orange PETG,Right gripper finger with ECO-301 Ø13 mm 360-deg pivot boss
